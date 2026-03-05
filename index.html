@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Notre Soundboard</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#ff5ea8,#6a8dff);
+    margin:0;
+    text-align:center;
+}
+
+h1{
+    color:white;
+    margin-top:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:15px;
+    padding:30px;
+    max-width:900px;
+    margin:auto;
+}
+
+.sound{
+    height:90px;
+    border:none;
+    border-radius:15px;
+    font-weight:bold;
+    font-size:14px;
+    cursor:pointer;
+    transition:0.15s;
+    box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+.sound:active{
+    transform:scale(0.9);
+}
+
+.random{
+    margin-top:20px;
+    padding:15px 30px;
+    border:none;
+    border-radius:25px;
+    background:black;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>🎤 Nos meilleures refs</h1>
+
+<button class="random" onclick="randomSound()">🎲 Ref aléatoire</button>
+
+<div class="grid" id="soundboard"></div>
+
+<script>
+
+const sounds = [
+
+{file:"ref1.mp3", label:"Je n'étudie à Loritz"},
+{file:"ref2.mp3", label:"On avait même pas d'armes pour s'défendre"},
+{file:"ref3.mp3", label:"Mon père l'était docker"},
+{file:"ref4.mp3", label:"MON SAC EST FAIT"},
+{file:"ref5.mp3", label:"ça pèse  1KM"},
+{file:"ref6.mp3", label:"DINGONISEEEEEEEEEE"},
+{file:"ref7.mp3", label:"Charles une photo Charles"},
+{file:"ref8.mp3", label:"Jordan Jordan"},
+{file:"ref9.mp3", label:"Y'a le mec à Mila"},
+{file:"ref10.mp3", label:"sépadélia"},
+{file:"ref11.mp3", label:"phiphermaptravel"},
+{file:"ref12.mp3", label:"LEYNA KEY TANA"},
+{file:"ref13.mp3", label:"je ris je ris je ris demain je rierai encore"},
+{file:"ref14.mp3", label:"ferme ta gueule ferme ta gueule tu veux d'leau"},
+{file:"ref15.mp3", label:"euh beyoncé voiture qui tombe"},
+{file:"ref16.mp3", label:"oeuf cocotte"},
+{file:"ref17.mp3", label:"on va trouver une solution (bgnya)"},
+{file:"ref18.mp3", label:"je le jure"},
+{file:"ref19.mp3", label:"sarah fraisou"},
+{file:"ref20.mp3", label:"syndrome de gilles de la tourettee"},
+{file:"ref21.mp3", label:"I like to sing"}, 
+{file:"ref22.mp3", label:"régis compil"},
+{file:"ref23.mp3", label:"ben ten dix"},
+{file:"ref24.mp3", label:"j'aime Maël"}
+
+
+]
+
+const board = document.getElementById("soundboard")
+
+sounds.forEach((sound,index)=>{
+
+let button = document.createElement("button")
+button.className = "sound"
+
+button.style.background =
+`hsl(${Math.random()*360},70%,70%)`
+
+button.innerText = sound.label
+
+button.onclick = () =>{
+let audio = new Audio("audio/"+sound.file)
+audio.play()
+}
+
+board.appendChild(button)
+
+})
+
+function randomSound(){
+
+let random = Math.floor(Math.random()*sounds.length)
+
+let audio = new Audio("audio/"+sounds[random].file)
+audio.play()
+
+}
+
+</script>
+
+</body>
+</html>
